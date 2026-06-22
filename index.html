@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>粉色梦境蛋糕屋 | 治愈系甜品</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #fff5f8 0%, #ffe4ed 100%);
+            color: #5e2a3e;
+        }
+
+        :root {
+            --soft-pink: #ffb7c5;
+            --medium-pink: #ff8aa7;
+            --deep-rose: #e65c7b;
+            --cream: #fff9fb;
+            --shadow-sm: 0 12px 28px rgba(231, 98, 128, 0.12);
+            --border-radius-card: 28px;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* 任务栏导航 */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            flex-wrap: wrap;
+            gap: 16px;
+            border-bottom: 2px solid rgba(255, 170, 187, 0.5);
+            margin-bottom: 30px;
+        }
+
+        .logo h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #e65c7b, #ff9eb5);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .logo span {
+            font-size: 0.9rem;
+            color: #b35d74;
+            display: block;
+        }
+
+        /* 任务栏按钮组 */
+        .taskbar {
+            display: flex;
+            gap: 20px;
+            background: #ffeef3;
+            padding: 6px 12px;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 10px 28px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.25s;
+            color: #b45874;
+            font-family: inherit;
+        }
+
+        .tab-btn.active {
+            background: #ffb7c5;
+            color: #632d41;
+            box-shadow: 0 4px 10px rgba(230, 92, 123, 0.2);
+        }
+
+        .tab-btn:hover:not(.active) {
+            background: #ffdae3;
+            color: #ac4a68;
+        }
+
+        /* 页面容器 (两个“页面”通过显示隐藏切换) */
+        .page {
+            display: none;
+            animation: fade 0.3s ease;
+        }
+
+        .page.active-page {
+            display: block;
+        }
+
+        @keyframes fade {
+            from { opacity: 0; transform: translateY(8px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        /* 以下是首页+蛋糕页共用样式 (保持原来美观) */
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin: 30px 0 40px;
+            color: #a33f5c;
+        }
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 4px;
+            background: #ffadc2;
+            margin: 12px auto 0;
+            border-radius: 4px;
+        }
+
+        /* 情绪卡片 */
+        .emotion-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        .emotion-card {
+            background: var(--cream);
+            border-radius: 40px;
+            padding: 28px 20px;
+            width: 260px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 170, 187, 0.5);
+        }
+        .emotion-card:hover { transform: translateY(-8px); }
+        .emotion-icon { font-size: 2.8rem; color: #e65c7b; margin-bottom: 16px; }
+        .emotion-card h3 { font-size: 1.6rem; margin-bottom: 12px; }
+        .emotion-card p { font-size: 0.95rem; color: #7e4a5c; }
+
+        /* 好处坏处两栏 */
+        .benefits-bad {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 35px;
+            justify-content: center;
+            margin: 20px 0 40px;
+        }
+        .benefits-box, .bad-box {
+            flex: 1;
+            min-width: 260px;
+            background: rgba(255, 245, 248, 0.8);
+            border-radius: 36px;
+            padding: 32px 28px;
+            border: 1px solid #ffd4df;
+        }
+        .benefits-box h3, .bad-box h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .benefits-box li, .bad-box li {
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            list-style: none;
+        }
+        .benefits-box i.fa-check-circle { color: #4caf7f; font-size: 1.3rem; }
+        .bad-box i.fa-exclamation-triangle { color: #e9a23b; font-size: 1.3rem; }
+        .reminder {
+            background: #ffe1e8;
+            border-radius: 60px;
+            padding: 12px;
+            margin-top: 18px;
+            text-align: center;
+        }
+
+        /* 蛋糕展示网格 (第二页面) */
+        .cake-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 35px;
+            margin: 30px 0 50px;
+        }
+        .cake-card {
+            background: var(--cream);
+            border-radius: var(--border-radius-card);
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(163, 63, 92, 0.12);
+            transition: 0.3s;
+            text-align: center;
+            border: 1px solid #ffccd6;
+        }
+        .cake-card:hover { transform: scale(1.02); }
+        .cake-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+        .cake-info { padding: 20px 18px 24px; }
+        .cake-name { font-size: 1.55rem; font-weight: 700; color: #aa4e6e; }
+        .cake-price { font-size: 1.2rem; font-weight: 600; color: #e65c7b; margin: 8px 0; }
+        .cake-tag {
+            background: #ffe2ea;
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        .btn-taste {
+            background: #ffb7c5;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 50px;
+            margin-top: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-taste:hover { background: #ff9ab0; transform: scale(0.96); }
+
+        footer {
+            background: #ffdae3;
+            border-radius: 40px 40px 0 0;
+            padding: 32px 20px;
+            margin-top: 60px;
+            text-align: center;
+            color: #b45874;
+        }
+        @media (max-width: 760px) {
+            .navbar { flex-direction: column; text-align: center; }
+            .taskbar { justify-content: center; }
+            .section-title { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- 任务栏区域 -->
+    <div class="navbar">
+        <div class="logo">
+            <h2>🍰 甜愈研究所</h2>
+            <span>· 一口柔软 满心晴朗 ·</span>
+        </div>
+        <div class="taskbar">
+            <button class="tab-btn active" data-page="home">🍰 首页</button>
+            <button class="tab-btn" data-page="cakes">🎂 蛋糕铺</button>
+        </div>
+    </div>
+
+    <!-- ========= 首页内容（情绪价值+好处坏处） ========= -->
+    <div id="homePage" class="page active-page">
+        <!-- 情绪价值区 -->
+        <div class="section-title">🍥 蛋糕带来的情绪魔法</div>
+        <div class="emotion-grid">
+            <div class="emotion-card"><div class="emotion-icon"><i class="fas fa-smile-wink"></i></div><h3>幸福感飙升</h3><p>多巴胺温柔释放，疲惫瞬间被治愈</p></div>
+            <div class="emotion-card"><div class="emotion-icon"><i class="fas fa-calendar-check"></i></div><h3>仪式感载体</h3><p>生日、纪念日，蛋糕让平凡日子发光</p></div>
+            <div class="emotion-card"><div class="emotion-icon"><i class="fas fa-hand-holding-heart"></i></div><h3>分享的暖意</h3><p>与好友分食一块甜点，快乐翻倍</p></div>
+            <div class="emotion-card"><div class="emotion-icon"><i class="fas fa-cloud-sun"></i></div><h3>情绪避风港</h3><p>给自己一小块蛋糕时间，被甜蜜包裹</p></div>
+        </div>
+
+        <!-- 好处 + 坏处 -->
+        <div class="section-title">🍰 甜蜜营养学 · 平衡之美</div>
+        <div class="benefits-bad">
+            <div class="benefits-box">
+                <h3><i class="fas fa-leaf"></i> 吃蛋糕の好处</h3>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> 🌟 迅速供能 — 优质碳水和乳脂提供能量</li>
+                    <li><i class="fas fa-check-circle"></i> 😊 情绪镇定剂 — 促进血清素分泌，缓解焦虑</li>
+                    <li><i class="fas fa-check-circle"></i> 🎉 社交催化剂 — 下午茶拉近关系</li>
+                    <li><i class="fas fa-check-circle"></i> 🧠 愉悦创造力 — 适度甜食让大脑放松</li>
+                    <li><i class="fas fa-check-circle"></i> 🥛 新鲜水果&天然奶油 — 补充维他命</li>
+                </ul>
+            </div>
+            <div class="bad-box">
+                <h3><i class="fas fa-balance-scale"></i> 需要留意的小提醒</h3>
+                <ul>
+                    <li><i class="fas fa-exclamation-triangle"></i> 🧁 适量才完美 — 过量糖分易引起能量波动</li>
+                    <li><i class="fas fa-exclamation-triangle"></i> 🦷 口腔卫生 — 吃完刷牙更健康</li>
+                    <li><i class="fas fa-exclamation-triangle"></i> ⚖️ 热量小贴士 — 一块蛋糕≈快走20分钟</li>
+                </ul>
+                <div class="reminder"><i class="fas fa-heartbeat"></i> 每周2-3次，每次一小块，快乐与健康兼得 ✨</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========= 蛋糕页面（美味图片+名字） ========= -->
+    <div id="cakesPage" class="page">
+        <div class="section-title">🍬 云朵蛋糕铺 · 每一口都是心动</div>
+        <div class="cake-gallery">
+            <!-- 莓莓红丝绒 -->
+            <div class="cake-card">
+                <img class="cake-img" src="https://cdn.pixabay.com/photo/2019/03/14/20/08/red-velvet-cake-4055326_640.jpg" alt="红丝绒蛋糕">
+                <div class="cake-info">
+                    <div class="cake-name">莓莓红丝绒</div>
+                    <div class="cake-price">¥269 <span style="font-size:0.8rem;">/ 6寸</span></div>
+                    <div class="cake-tag"><i class="fas fa-seedling"></i> 新鲜莓果+天然奶油</div>
+                    <button class="btn-taste"><i class="fas fa-heart"></i> 品尝快乐</button>
+                </div>
+            </div>
+            <!-- 抹茶丝绒 -->
+            <div class="cake-card">
+                <img class="cake-img" src="https://cdn.pixabay.com/photo/2017/01/11/11/33/cake-1971552_640.jpg" alt="抹茶蛋糕">
+                <div class="cake-info">
+                    <div class="cake-name">抹茶丝绒</div>
+                    <div class="cake-price">¥35 <span style="font-size:0.8rem;">/ 切块</span></div>
+                    <div class="cake-tag"><i class="fas fa-leaf"></i> 宇治抹茶 · 清新不腻</div>
+                    <button class="btn-taste"><i class="fas fa-heart"></i> 品尝快乐</button>
+                </div>
+            </div>
+            <!-- “莓”烦恼 -->
+            <div class="cake-card">
+                <img class="cake-img" src="https://cdn.pixabay.com/photo/2016/11/29/09/57/strawberry-cake-1868859_640.jpg" alt="草莓蛋糕">
+                <div class="cake-info">
+                    <div class="cake-name">「莓」烦恼</div>
+                    <div class="cake-price">¥35 <span style="font-size:0.8rem;">/ 切块</span></div>
+                    <div class="cake-tag"><i class="fas fa-strawberry"></i> 满满鲜草莓 · 酸甜治愈</div>
+                    <button class="btn-taste"><i class="fas fa-heart"></i> 品尝快乐</button>
+                </div>
+            </div>
+            <!-- 巧克力榛子 -->
+            <div class="cake-card">
+                <img class="cake-img" src="https://cdn.pixabay.com/photo/2018/04/12/11/42/chocolate-3313445_640.jpg" alt="巧克力榛子">
+                <div class="cake-info">
+                    <div class="cake-name">巧克力榛子</div>
+                    <div class="cake-price">¥35 <span style="font-size:0.8rem;">/ 切块</span></div>
+                    <div class="cake-tag"><i class="fas fa-chocolate"></i> 比利时黑巧+烘烤榛子</div>
+                    <button class="btn-taste"><i class="fas fa-heart"></i> 品尝快乐</button>
+                </div>
+            </div>
+            <!-- 芒果千层 -->
+            <div class="cake-card">
+                <img class="cake-img" src="https://cdn.pixabay.com/photo/2021/09/11/18/51/mango-6615987_640.jpg" alt="芒果千层">
+                <div class="cake-info">
+                    <div class="cake-name">芒果千层</div>
+                    <div class="cake-price">¥42 <span style="font-size:0.8rem;">/ 切块</span></div>
+                    <div class="cake-tag"><i class="fas fa-mango"></i> 大块台农芒·20层薄饼</div>
+                    <button class="btn-taste"><i class="fas fa-heart"></i> 品尝快乐</button>
+                </div>
+            </div>
+            <!-- 蓝莓夜曲 -->
+            <div class="cake-card">
+                <img class="cake-img" src="https://cdn.pixabay.com/photo/2017/08/07/17/26/blueberry-2606371_640.jpg" alt="蓝莓蛋糕">
+                <div class="cake-info">
+                    <div class="cake-name">蓝莓夜曲</div>
+                    <div class="cake-price">¥38 <span style="font-size:0.8rem;">/ 切块</span></div>
+                    <div class="cake-tag"><i class="fas fa-berry"></i> 野生蓝莓酱+动物奶油</div>
+                    <button class="btn-taste"><i class="fas fa-heart"></i> 品尝快乐</button>
+                </div>
+            </div>
+            <!-- 椰林凤梨 -->
+            <div class="cake-card">
+                <img class="cake-img" src="https://cdn.pixabay.com/photo/2016/11/22/23/28/cake-1851845_640.jpg" alt="椰子凤梨">
+                <div class="cake-info">
+                    <div class="cake-name">椰林凤梨</div>
+                    <div class="cake-price">¥39 <span style="font-size:0.8rem;">/ 切块</span></div>
+                    <div class="cake-tag"><i class="fas fa-coconut"></i> 热带风味·椰子奶油</div>
+                    <button class="btn-taste"><i class="fas fa-heart"></i> 品尝快乐</button>
+                </div>
+            </div>
+            <!-- 白桃乌龙云朵 -->
+            <div class="cake-card">
+                <img class="cake-img" src="https://cdn.pixabay.com/photo/2018/04/25/14/53/peach-3348196_640.jpg" alt="白桃乌龙">
+                <div class="cake-info">
+                    <div class="cake-name">白桃乌龙云朵</div>
+                    <div class="cake-price">¥45 <span style="font-size:0.8rem;">/ 切块</span></div>
+                    <div class="cake-tag"><i class="fas fa-peach"></i> 白桃果肉+乌龙茶奶冻</div>
+                    <button class="btn-taste"><i class="fas fa-heart"></i> 品尝快乐</button>
+                </div>
+            </div>
+        </div>
+        <p style="text-align: center; color:#b75674;"><i class="fas fa-camera"></i> 纯手工现做·动物奶油·新鲜水果 甜度恰恰好~</p>
+    </div>
+</div>
+
+<footer>
+    <p><i class="fas fa-crown"></i> 甜蜜研究所 · 用心制作每一份治愈 <i class="fas fa-crown"></i></p>
+    <p>© 2025 甜愈实验室 | 蛋糕是情绪的出口，记得和爱的人分享</p>
+</footer>
+
+<script>
+    // 任务栏切换逻辑
+    const homePage = document.getElementById('homePage');
+    const cakesPage = document.getElementById('cakesPage');
+    const tabBtns = document.querySelectorAll('.tab-btn');
+
+    function switchPage(pageId) {
+        // 隐藏两个页面
+        homePage.classList.remove('active-page');
+        cakesPage.classList.remove('active-page');
+        if (pageId === 'home') {
+            homePage.classList.add('active-page');
+        } else {
+            cakesPage.classList.add('active-page');
+        }
+        // 按钮样式切换
+        tabBtns.forEach(btn => {
+            if (btn.getAttribute('data-page') === pageId) {
+                btn.classList.add('active');
+            } else {
+                btn.classList.remove('active');
+            }
+        });
+    }
+
+    tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const page = btn.getAttribute('data-page');
+            switchPage(page);
+        });
+    });
+
+    // 蛋糕卡片“品尝快乐”弹窗
+    const tasteBtns = document.querySelectorAll('.btn-taste');
+    tasteBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const cakeCard = btn.closest('.cake-card');
+            const name = cakeCard?.querySelector('.cake-name')?.innerText || '这份甜点';
+            alert(`🍰 轻轻咬一口 ${name}，幸福指数拉满！\n✨ 记得分享给朋友~`);
+        });
+    });
+</script>
+</body>
+</html>
+
+
